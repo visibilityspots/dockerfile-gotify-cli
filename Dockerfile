@@ -1,4 +1,4 @@
-ARG GOLANG_VERSION=1.27.4
+ARG GOLANG_VERSION=1.27.5
 ARG ALPINE_VERSION=3.24
 ARG UPSTREAM_RELEASE_TAG=v2.4.0
 ARG UPSTREAM_COMMIT=1a3712544653db1ca4d12bb52779be80ea152c79
@@ -7,13 +7,17 @@ ARG UPSTREAM_COMMIT=1a3712544653db1ca4d12bb52779be80ea152c79
 ARG UPSTREAM_BUILD_DATE="July 2026"
 # upstream v2.4.0 pins golang.org/x/crypto v0.54.0, which Trivy flags
 # (CVE-2026-56854 high, CVE-2026-56855, CVE-2026-78662); bump it at build time
-ARG XCRYPTO_VERSION=v0.59.0
+ARG XCRYPTO_VERSION=v0.60.0
 # upstream v2.4.0 pins golang.org/x/net v0.58.0, which Trivy flags
-# (CVE-2026-78659, -78660, -78663, -78669 high, -97032); bump it the same way
-ARG XNET_VERSION=v0.62.0
+# (CVE-2026-78659, -78660, -78663, -78669 high, -97032, -97044, -97047);
+# bump it the same way
+ARG XNET_VERSION=v0.64.0
 # upstream v2.4.0 pins go.opentelemetry.io/otel* v1.44.0, which Trivy flags
 # (CVE-2026-128085 in otel/trace); otel, trace and metric must move together
 ARG OTEL_VERSION=v1.47.0
+# upstream v2.4.0 pins the go-openapi/swag/* modules at v0.27.0, which Trivy flags
+# (CVE-2026-85280 in swag/yamlutils); the swag submodules move together
+ARG SWAG_VERSION=v0.27.3
 
 FROM golang:${GOLANG_VERSION}-alpine${ALPINE_VERSION} AS gobuild
 ARG GOLANG_VERSION
@@ -24,6 +28,7 @@ ARG UPSTREAM_BUILD_DATE
 ARG XCRYPTO_VERSION
 ARG XNET_VERSION
 ARG OTEL_VERSION
+ARG SWAG_VERSION
 
 WORKDIR /tmp
 
@@ -35,7 +40,8 @@ WORKDIR /tmp/release
 
 RUN go get golang.org/x/crypto@${XCRYPTO_VERSION} golang.org/x/net@${XNET_VERSION} \
       go.opentelemetry.io/otel@${OTEL_VERSION} go.opentelemetry.io/otel/trace@${OTEL_VERSION} \
-      go.opentelemetry.io/otel/metric@${OTEL_VERSION}
+      go.opentelemetry.io/otel/metric@${OTEL_VERSION} \
+      $(go list -m all | awk -v v="${SWAG_VERSION}" '$1 ~ /^github.com\/go-openapi\/swag/ {print $1 "@" v}')
 
 RUN go build -ldflags="-X 'main.Version=$UPSTREAM_RELEASE_TAG' -X 'main.Commit=$UPSTREAM_COMMIT' -X 'main.BuildDate=$UPSTREAM_BUILD_DATE'" -a -o gotify
 
