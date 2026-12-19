@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.4.6] - 2026-12-19
+### :bug: Bug Fixes
+- [`81ba80b`](https://github.com/visibilityspots/dockerfile-gotify-cli/commit/81ba80b4b26dee032a9962c3ff82629008249227) - **security**: go 1.27.5, x/net v0.64.0 and swag v0.27.3 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v2.4.5] - 2026-11-17
 ### :bug: Bug Fixes
 - [`072d128`](https://github.com/visibilityspots/dockerfile-gotify-cli/commit/072d12873129b17bf825d1c6e693ab624748de5f) - **security**: bump go.opentelemetry.io/otel to v1.47.0 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -75,3 +80,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v2.4.3]: https://github.com/visibilityspots/dockerfile-gotify-cli/compare/v2.4.2...v2.4.3
 [v2.4.4]: https://github.com/visibilityspots/dockerfile-gotify-cli/compare/v2.4.3...v2.4.4
 [v2.4.5]: https://github.com/visibilityspots/dockerfile-gotify-cli/compare/v2.4.4...v2.4.5
+[v2.4.6]: https://github.com/visibilityspots/dockerfile-gotify-cli/compare/v2.4.5...v2.4.6
